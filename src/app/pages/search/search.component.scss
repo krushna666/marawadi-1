@@ -1,0 +1,133 @@
+.search-page {
+  padding-bottom: 60px;
+}
+
+.page-head {
+  padding: 34px 0 20px;
+  text-align: center;
+}
+.page-head h1 {
+  color: var(--primary-dark);
+  margin: 0 0 6px;
+}
+.page-head p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.filter-toggle {
+  display: none;
+  grid-column: 1 / -1;
+}
+
+.filters {
+  padding: 20px;
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.filters-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.filters-head h3 {
+  margin: 0;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.radio-row {
+  display: flex;
+  gap: 16px;
+}
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.range-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.range-row input {
+  width: 100%;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.results-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.sort-select {
+  width: auto;
+  padding: 8px 12px;
+}
+
+.empty-state {
+  padding: 50px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state p {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-toggle {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .filters {
+    display: none;
+    position: static;
+    max-height: none;
+  }
+  .filters.open {
+    display: block;
+  }
+}

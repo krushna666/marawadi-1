@@ -1,0 +1,181 @@
+<section class="search-page">
+  <div class="container page-head">
+    <h1 class="font-serif">Search Profiles</h1>
+    <p>{{ sortedResults.length }} profiles matching your criteria</p>
+  </div>
+
+  <div class="container layout">
+    <button class="btn btn-outline filter-toggle" (click)="filtersOpen = !filtersOpen">
+      {{ filtersOpen ? '✕ Close Filters' : '☰ Show Filters' }}
+    </button>
+
+    <aside class="filters card" [class.open]="filtersOpen">
+      <div class="filters-head">
+        <h3>Filters</h3>
+        <button class="link-btn" (click)="resetFilters()">Reset</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Looking For</label>
+        <div class="radio-row">
+          <label><input type="radio" [(ngModel)]="filters.gender" value="female" (change)="runSearch()" /> Women</label>
+          <label><input type="radio" [(ngModel)]="filters.gender" value="male" (change)="runSearch()" /> Men</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Keyword</label>
+        <input class="form-control" [(ngModel)]="filters.keyword" (input)="runSearch()" placeholder="Name, city, occupation..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Age: {{ filters.ageMin }} - {{ filters.ageMax }} yrs</label>
+        <div class="range-row">
+          <input type="range" min="18" max="70" [(ngModel)]="filters.ageMin" (change)="runSearch()" />
+          <input type="range" min="18" max="70" [(ngModel)]="filters.ageMax" (change)="runSearch()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Height: {{ filters.heightMin }}cm - {{ filters.heightMax }}cm</label>
+        <div class="range-row">
+          <input type="range" min="130" max="210" [(ngModel)]="filters.heightMin" (change)="runSearch()" />
+          <input type="range" min="130" max="210" [(ngModel)]="filters.heightMax" (change)="runSearch()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Marital Status</label>
+        <select class="form-control" [(ngModel)]="filters.maritalStatus" (change)="runSearch()">
+          <option value="">Any</option>
+          <option *ngFor="let m of maritalStatuses" [value]="m">{{ m }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Religion</label>
+        <select class="form-control" [(ngModel)]="filters.religion" (change)="filters.caste=''; runSearch()">
+          <option value="">Any Religion</option>
+          <option *ngFor="let r of religions" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="castesForReligion.length">
+        <label class="form-label">Caste / Community</label>
+        <select class="form-control" [(ngModel)]="filters.caste" (change)="filters.gotra=''; runSearch()">
+          <option value="">Any Caste</option>
+          <option *ngFor="let c of castesForReligion" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="gotrasForCaste.length">
+        <label class="form-label">Gotra</label>
+        <select class="form-control" [(ngModel)]="filters.gotra" (change)="runSearch()">
+          <option value="">Any Gotra</option>
+          <option *ngFor="let g of gotrasForCaste" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Blood Group</label>
+        <select class="form-control" [(ngModel)]="filters.bloodGroup" (change)="runSearch()">
+          <option value="">Any</option>
+          <option *ngFor="let b of bloodGroups" [value]="b">{{ b }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mother Tongue</label>
+        <select class="form-control" [(ngModel)]="filters.motherTongue" (change)="runSearch()">
+          <option value="">Any</option>
+          <option *ngFor="let m of motherTongues" [value]="m">{{ m }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">State</label>
+        <select class="form-control" [(ngModel)]="filters.state" (change)="filters.city=''; runSearch()">
+          <option value="">Any State</option>
+          <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="form-group" *ngIf="citiesForState.length">
+        <label class="form-label">City</label>
+        <select class="form-control" [(ngModel)]="filters.city" (change)="runSearch()">
+          <option value="">Any City</option>
+          <option *ngFor="let c of citiesForState" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Education</label>
+        <select class="form-control" [(ngModel)]="filters.education" (change)="runSearch()">
+          <option value="">Any</option>
+          <option *ngFor="let e of education" [value]="e">{{ e }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Employed In</label>
+        <select class="form-control" [(ngModel)]="filters.employedIn" (change)="runSearch()">
+          <option value="">Any</option>
+          <option *ngFor="let e of employedInOptions" [value]="e">{{ e }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Min Annual Income (Lakhs ₹)</label>
+        <input class="form-control" type="number" [(ngModel)]="filters.incomeMin" (change)="runSearch()" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Diet</label>
+        <select class="form-control" [(ngModel)]="filters.diet" (change)="runSearch()">
+          <option value="">Any</option>
+          <option *ngFor="let d of diets" [value]="d">{{ d }}</option>
+        </select>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" [(ngModel)]="filters.withPhoto" (change)="runSearch()" /> Only profiles with photo
+      </label>
+    </aside>
+
+    <div class="results">
+      <div class="results-toolbar">
+        <span>{{ sortedResults.length }} results</span>
+        <select class="form-control sort-select" [(ngModel)]="sortBy">
+          <option value="recent">Recently Active</option>
+          <option value="ageAsc">Age: Low to High</option>
+          <option value="ageDesc">Age: High to Low</option>
+          <option value="income">Income: High to Low</option>
+        </select>
+      </div>
+
+      <div class="grid grid-3" *ngIf="pagedResults.length; else noResults">
+        <app-profile-card
+          *ngFor="let p of pagedResults"
+          [profile]="p"
+          [shortlisted]="isShortlisted(p)"
+          [interestSent]="hasSentInterest(p)"
+          (shortlistToggle)="onShortlistToggle($event)"
+          (sendInterest)="onSendInterest($event)"
+        ></app-profile-card>
+      </div>
+
+      <ng-template #noResults>
+        <div class="empty-state card">
+          <p>😔 No profiles match your filters.</p>
+          <button class="btn btn-outline" (click)="resetFilters()">Reset Filters</button>
+        </div>
+      </ng-template>
+
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button class="btn btn-outline btn-sm" (click)="goToPage(page - 1)" [disabled]="page === 1">← Prev</button>
+        <span>Page {{ page }} of {{ totalPages }}</span>
+        <button class="btn btn-outline btn-sm" (click)="goToPage(page + 1)" [disabled]="page === totalPages">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>

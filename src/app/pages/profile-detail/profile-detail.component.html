@@ -1,0 +1,126 @@
+<div class="not-found container" *ngIf="notFound">
+  <h2>Profile not found</h2>
+  <a routerLink="/search" class="btn btn-primary">Back to Search</a>
+</div>
+
+<section class="profile-page container fade-in" *ngIf="profile">
+  <div class="layout">
+    <div class="gallery card">
+      <div class="main-photo">
+        <img [src]="profile.photos[activePhoto] || profile.photos[0]" [alt]="profile.firstName" />
+        <span class="badge badge-gold" *ngIf="profile.isPremium">★ Premium Member</span>
+        <span class="badge badge-green verified-badge" *ngIf="profile.isVerified">✓ ID Verified</span>
+      </div>
+      <div class="thumbs" *ngIf="profile.photos.length > 1">
+        <img
+          *ngFor="let ph of profile.photos; let i = index"
+          [src]="ph"
+          [class.active]="i === activePhoto"
+          (click)="activePhoto = i"
+        />
+      </div>
+
+      <div class="gallery-actions" *ngIf="!isOwnProfile">
+        <button class="btn btn-primary btn-block" (click)="sendInterest()" [disabled]="hasSentInterest">
+          {{ hasSentInterest ? '✓ Interest Sent' : '💌 Send Interest' }}
+        </button>
+        <button class="btn btn-outline btn-block" (click)="toggleShortlist()">
+          {{ isShortlisted ? '♥ Shortlisted' : '♡ Add to Shortlist' }}
+        </button>
+      </div>
+      <div class="gallery-actions" *ngIf="isOwnProfile">
+        <a routerLink="/edit-profile" class="btn btn-primary btn-block">✎ Edit My Profile</a>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h1 class="font-serif">
+        {{ profile.firstName }} {{ profile.lastName }}
+        <span class="id-tag">ID: {{ profile.id.toUpperCase() }}</span>
+      </h1>
+      <p class="headline">{{ age }} yrs, {{ heightLabel }} • {{ profile.maritalStatus }} • {{ profile.city }}, {{ profile.state }}</p>
+
+      <div class="quick-facts">
+        <div><span>Community</span><strong>{{ profile.religion }}, {{ profile.caste }}</strong></div>
+        <div><span>Gotra</span><strong>{{ profile.gotra }}</strong></div>
+        <div><span>Blood Group</span><strong>{{ profile.bloodGroup || 'Not specified' }}</strong></div>
+        <div><span>Mother Tongue</span><strong>{{ profile.motherTongue }}</strong></div>
+        <div><span>Education</span><strong>{{ profile.education }}</strong></div>
+        <div><span>Occupation</span><strong>{{ profile.occupation }}</strong></div>
+        <div><span>Annual Income</span><strong>₹ {{ profile.annualIncome }} Lakhs</strong></div>
+        <div><span>Diet</span><strong>{{ profile.diet }}</strong></div>
+      </div>
+
+      <div class="gotra-alert" *ngIf="isSameGotra">
+        ⚠️ <strong>Same Gotra:</strong> You and {{ profile.firstName }} share the same gotra ({{ profile.gotra }}).
+        As per Marwadi Samaj tradition, marriages within the same gotra are typically not considered. Please
+        consult your family before proceeding.
+      </div>
+
+      <div class="tabs">
+        <button [class.active]="activeTab === 'about'" (click)="activeTab = 'about'">About</button>
+        <button [class.active]="activeTab === 'family'" (click)="activeTab = 'family'">Family</button>
+        <button [class.active]="activeTab === 'career'" (click)="activeTab = 'career'">Education &amp; Career</button>
+        <button [class.active]="activeTab === 'preference'" (click)="activeTab = 'preference'">Partner Preference</button>
+      </div>
+
+      <div class="tab-panel card" *ngIf="activeTab === 'about'">
+        <p>{{ profile.aboutMe }}</p>
+        <div class="tag-row" *ngIf="profile.hobbies.length">
+          <span class="badge badge-pink" *ngFor="let h of profile.hobbies">{{ h }}</span>
+        </div>
+        <div class="detail-grid">
+          <div><span>Height</span><strong>{{ heightLabel }}</strong></div>
+          <div><span>Weight</span><strong>{{ profile.weightKg }} kg</strong></div>
+          <div><span>Marital Status</span><strong>{{ profile.maritalStatus }}</strong></div>
+          <div><span>Manglik</span><strong>{{ profile.manglik || 'N/A' }}</strong></div>
+          <div><span>Horoscope</span><strong>{{ profile.horoscopeAvailable ? 'Available' : 'Not Available' }}</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel card" *ngIf="activeTab === 'family'">
+        <div class="detail-grid">
+          <div><span>Family Type</span><strong>{{ profile.familyType }}</strong></div>
+          <div><span>Family Status</span><strong>{{ profile.familyStatus }}</strong></div>
+          <div><span>Father's Occupation</span><strong>{{ profile.fatherOccupation || 'Not specified' }}</strong></div>
+          <div><span>Mother's Occupation</span><strong>{{ profile.motherOccupation || 'Not specified' }}</strong></div>
+          <div><span>Siblings</span><strong>{{ profile.siblings }}</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel card" *ngIf="activeTab === 'career'">
+        <div class="detail-grid">
+          <div><span>Education</span><strong>{{ profile.education }}</strong></div>
+          <div><span>Education Detail</span><strong>{{ profile.educationDetail || 'Not specified' }}</strong></div>
+          <div><span>Occupation</span><strong>{{ profile.occupation }}</strong></div>
+          <div><span>Employed In</span><strong>{{ profile.employedIn }}</strong></div>
+          <div><span>Annual Income</span><strong>₹ {{ profile.annualIncome }} Lakhs</strong></div>
+        </div>
+      </div>
+
+      <div class="tab-panel card" *ngIf="activeTab === 'preference'">
+        <div class="detail-grid">
+          <div><span>Age Range</span><strong>{{ profile.partnerPreference.ageMin }} - {{ profile.partnerPreference.ageMax }} yrs</strong></div>
+          <div><span>Height Range</span><strong>{{ profile.partnerPreference.heightMin }} - {{ profile.partnerPreference.heightMax }} cm</strong></div>
+          <div><span>Marital Status</span><strong>{{ profile.partnerPreference.maritalStatus.join(', ') }}</strong></div>
+          <div><span>Religion</span><strong>{{ profile.partnerPreference.religion.join(', ') || 'Any' }}</strong></div>
+          <div><span>Location</span><strong>{{ profile.partnerPreference.location.join(', ') || 'Any' }}</strong></div>
+        </div>
+      </div>
+
+      <div class="message-box card" *ngIf="!isOwnProfile && auth.isLoggedIn()">
+        <h3>Send a Message</h3>
+        <textarea class="form-control" rows="3" [(ngModel)]="messageText" placeholder="Write a friendly message..."></textarea>
+        <button class="btn btn-primary" (click)="sendMessage()" [disabled]="!messageText.trim()">Send</button>
+        <div class="sent-list" *ngIf="sentMessages.length">
+          <div class="sent-msg" *ngFor="let m of sentMessages">You: {{ m }}</div>
+        </div>
+      </div>
+
+      <div class="login-prompt card" *ngIf="!isOwnProfile && !auth.isLoggedIn()">
+        <p>Login to send messages and connect with {{ profile.firstName }}.</p>
+        <a routerLink="/login" class="btn btn-primary">Login Now</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+<section class="auth-section">
+  <div class="container auth-wrap">
+    <div class="auth-card card fade-in">
+      <h1 class="font-serif">Welcome Back</h1>
+      <p class="sub">Login to continue your journey to find the one.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-control" type="email" formControlName="email" placeholder="you@example.com" />
+          <div class="error-text" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+            Please enter a valid email address.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-control" type="password" formControlName="password" placeholder="Enter your password" />
+          <div class="error-text" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+            Password is required.
+          </div>
+        </div>
+
+        <div class="error-text banner" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <button class="btn btn-primary btn-block" type="submit" [disabled]="loading">
+          <span class="spinner" *ngIf="loading"></span>
+          {{ loading ? 'Signing in...' : 'Login' }}
+        </button>
+      </form>
+
+      <button class="btn btn-ghost btn-block demo-btn" (click)="fillDemo()" type="button" *ngIf="demoCredentials as demo">
+        Use Demo Account ({{ demo.email }} / {{ demo.password }})
+      </button>
+
+      <p class="switch">Don't have an account? <a routerLink="/register">Register Free</a></p>
+    </div>
+
+    <div class="auth-side">
+      <h2 class="font-serif">Exclusively for the<br />Marwadi Samaj.</h2>
+      <ul>
+        <li>✔ 100% verified &amp; genuine Marwadi profiles</li>
+        <li>✔ Filter by community, gotra &amp; blood group</li>
+        <li>✔ Same-gotra matches excluded automatically</li>
+        <li>✔ Safe &amp; secure — your data stays private</li>
+        <li>✔ Free to register and browse</li>
+      </ul>
+    </div>
+  </div>
+</section>

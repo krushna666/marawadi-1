@@ -1,0 +1,59 @@
+<section class="dashboard container" *ngIf="myProfile">
+  <div class="welcome-banner card">
+    <img [src]="myProfile.photos[0] || 'https://via.placeholder.com/100'" alt="" class="avatar-lg" *ngIf="myProfile.photos.length" />
+    <div class="avatar-lg fallback" *ngIf="!myProfile.photos.length">{{ myProfile.firstName.charAt(0) }}</div>
+    <div class="welcome-text">
+      <h1 class="font-serif">Welcome back, {{ myProfile.firstName }}!</h1>
+      <p>{{ age }} yrs • {{ myProfile.city }}, {{ myProfile.state }} • ID: {{ myProfile.id.toUpperCase() }}</p>
+    </div>
+    <a routerLink="/edit-profile" class="btn btn-outline">✎ Edit Profile</a>
+  </div>
+
+  <div class="completion-card card" *ngIf="myProfile.profileCompletion < 100">
+    <div class="completion-head">
+      <span>Profile Completion</span>
+      <strong>{{ myProfile.profileCompletion }}%</strong>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="myProfile.profileCompletion"></div>
+    </div>
+    <p>Complete your profile to get better matches. <a routerLink="/edit-profile">Update now →</a></p>
+  </div>
+
+  <div class="stats-row">
+    <a routerLink="/interests" [queryParams]="{ tab: 'received' }" class="stat-card card">
+      <div class="stat-icon">💌</div>
+      <div class="stat-value">{{ receivedCount }}</div>
+      <div class="stat-label">Interests Received</div>
+    </a>
+    <a routerLink="/interests" [queryParams]="{ tab: 'sent' }" class="stat-card card">
+      <div class="stat-icon">📤</div>
+      <div class="stat-value">{{ sentCount }}</div>
+      <div class="stat-label">Interests Sent</div>
+    </a>
+    <a routerLink="/shortlist" class="stat-card card">
+      <div class="stat-icon">♥</div>
+      <div class="stat-value">{{ shortlistCount }}</div>
+      <div class="stat-label">Shortlisted Profiles</div>
+    </a>
+    <a routerLink="/matches" class="stat-card card">
+      <div class="stat-icon">✨</div>
+      <div class="stat-value">{{ matches.length }}+</div>
+      <div class="stat-label">Recommended Matches</div>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2>Matches For You</h2>
+    <a routerLink="/matches">View All →</a>
+  </div>
+  <div class="grid grid-4" *ngIf="matches.length; else noMatches">
+    <app-profile-card *ngFor="let m of matches" [profile]="m" [showActions]="false"></app-profile-card>
+  </div>
+  <ng-template #noMatches>
+    <div class="empty-state card">
+      <p>No matches found yet based on your preferences. Try updating your partner preferences.</p>
+      <a routerLink="/edit-profile" class="btn btn-outline">Update Preferences</a>
+    </div>
+  </ng-template>
+</section>

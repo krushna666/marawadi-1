@@ -1,0 +1,59 @@
+<section class="page container">
+  <div class="page-head">
+    <h1 class="font-serif">Interests</h1>
+    <p>Manage interests you've sent and received</p>
+  </div>
+
+  <div class="tabs">
+    <button [class.active]="tab === 'received'" (click)="tab = 'received'">Received ({{ received.length }})</button>
+    <button [class.active]="tab === 'sent'" (click)="tab = 'sent'">Sent ({{ sent.length }})</button>
+  </div>
+
+  <div class="rows" *ngIf="tab === 'received'">
+    <div class="empty-state card" *ngIf="!received.length">
+      <p>No interests received yet. Complete your profile to attract more interests!</p>
+    </div>
+    <div class="interest-row card" *ngFor="let row of received">
+      <a [routerLink]="['/profile', row.profile.id]" class="row-photo">
+        <img [src]="row.profile.photos[0]" [alt]="row.profile.firstName" />
+      </a>
+      <div class="row-info">
+        <a [routerLink]="['/profile', row.profile.id]"><strong>{{ row.profile.firstName }} {{ row.profile.lastName }}</strong></a>
+        <p>{{ row.profile.city }}, {{ row.profile.state }} • {{ row.profile.occupation }}</p>
+        <span class="badge" [ngClass]="{
+          'badge-gold': row.record.status === 'pending',
+          'badge-green': row.record.status === 'accepted',
+          'badge-pink': row.record.status === 'declined'
+        }">{{ row.record.status | titlecase }}</span>
+      </div>
+      <div class="row-actions" *ngIf="row.record.status === 'pending'">
+        <button class="btn btn-primary btn-sm" (click)="accept(row)">Accept</button>
+        <button class="btn btn-outline btn-sm" (click)="decline(row)">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rows" *ngIf="tab === 'sent'">
+    <div class="empty-state card" *ngIf="!sent.length">
+      <p>You haven't sent any interests yet.</p>
+      <a routerLink="/search" class="btn btn-outline">Browse Profiles</a>
+    </div>
+    <div class="interest-row card" *ngFor="let row of sent">
+      <a [routerLink]="['/profile', row.profile.id]" class="row-photo">
+        <img [src]="row.profile.photos[0]" [alt]="row.profile.firstName" />
+      </a>
+      <div class="row-info">
+        <a [routerLink]="['/profile', row.profile.id]"><strong>{{ row.profile.firstName }} {{ row.profile.lastName }}</strong></a>
+        <p>{{ row.profile.city }}, {{ row.profile.state }} • {{ row.profile.occupation }}</p>
+        <span class="badge" [ngClass]="{
+          'badge-gold': row.record.status === 'pending',
+          'badge-green': row.record.status === 'accepted',
+          'badge-pink': row.record.status === 'declined'
+        }">{{ row.record.status | titlecase }}</span>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-outline btn-sm" (click)="withdraw(row)">Withdraw</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,99 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>Find Your Perfect <span>Marwadi Life Partner</span></h1>
+      <p>A matrimony platform built exclusively for the Marwadi Samaj — gotra &amp; blood group aware profiles, verified members, and real success stories within our community.</p>
+    </div>
+
+    <div class="search-card card">
+      <div class="toggle-group">
+        <button [class.active]="lookingFor === 'female'" (click)="lookingFor = 'female'">I'm a Man, seeking Woman</button>
+        <button [class.active]="lookingFor === 'male'" (click)="lookingFor = 'male'">I'm a Woman, seeking Man</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Age From</label>
+          <select class="form-control" [(ngModel)]="ageMin">
+            <option *ngFor="let a of [18,20,22,24,26,28,30,35,40,45,50]" [value]="a">{{ a }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Age To</label>
+          <select class="form-control" [(ngModel)]="ageMax">
+            <option *ngFor="let a of [24,26,28,30,32,35,40,45,50,60]" [value]="a">{{ a }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Religion</label>
+          <select class="form-control" [(ngModel)]="religion">
+            <option value="">Any Religion</option>
+            <option *ngFor="let r of religions" [value]="r">{{ r }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" (click)="search()">🔍 Search Profiles</button>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="container stats-grid">
+    <div *ngFor="let s of stats" class="stat">
+      <div class="stat-value">{{ s.value }}</div>
+      <div class="stat-label">{{ s.label }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Featured Profiles</h2>
+    <p class="section-subtitle">Handpicked verified &amp; premium members looking for their match</p>
+    <div class="grid grid-4">
+      <app-profile-card *ngFor="let p of featured" [profile]="p" [showActions]="false"></app-profile-card>
+    </div>
+    <div class="view-all">
+      <a routerLink="/search" [routerLink]="['/search']" class="btn btn-outline">View All Profiles →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section how-it-works">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Your journey to finding love, simplified into 4 easy steps</p>
+    <div class="grid grid-4">
+      <div class="step-card card" *ngFor="let s of steps">
+        <div class="step-icon">{{ s.icon }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials">
+  <div class="container">
+    <h2 class="section-title">Success Stories</h2>
+    <p class="section-subtitle">Real couples who found love through our platform</p>
+    <div class="grid grid-3">
+      <div class="testimonial-card card" *ngFor="let t of testimonials">
+        <img [src]="t.photo" [alt]="t.names" />
+        <p class="quote">"{{ t.text }}"</p>
+        <div class="names">{{ t.names }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to begin your journey?</h2>
+      <p>Join thousands of happy members who found their soulmate here.</p>
+    </div>
+    <a routerLink="/register" class="btn btn-gold">Register Free →</a>
+  </div>
+</section>

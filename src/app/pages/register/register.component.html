@@ -1,0 +1,236 @@
+<section class="auth-section">
+  <div class="container register-wrap">
+    <div class="register-card card fade-in">
+      <h1 class="font-serif">Create Your Free Profile</h1>
+      <p class="sub">Join lakhs of members and start your search for the perfect match.</p>
+
+      <div class="stepper">
+        <div
+          class="step-dot"
+          *ngFor="let s of [1, 2, 3, 4, 5]"
+          [class.active]="s === step"
+          [class.done]="s < step"
+          (click)="goToStep(s)"
+        >
+          <span>{{ s < step ? '✓' : s }}</span>
+        </div>
+      </div>
+      <div class="step-labels">
+        <span>Basic Info</span><span>Community &amp; Gotra</span><span>Education &amp; Career</span
+        ><span>About You</span><span>Account</span>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <!-- Step 1: Basic Info -->
+        <fieldset *ngIf="step === 1" class="fade-in">
+          <div class="form-group">
+            <label class="form-label">This profile is for</label>
+            <select class="form-control" formControlName="profileFor">
+              <option *ngFor="let o of profileForOptions" [value]="o">{{ o }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <div class="radio-row">
+              <label><input type="radio" formControlName="gender" value="male" /> Male</label>
+              <label><input type="radio" formControlName="gender" value="female" /> Female</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input class="form-control" formControlName="firstName" placeholder="First name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input class="form-control" formControlName="lastName" placeholder="Last name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input class="form-control" type="date" formControlName="dob" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Marital Status</label>
+              <select class="form-control" formControlName="maritalStatus">
+                <option *ngFor="let m of maritalStatuses" [value]="m">{{ m }}</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Religion & Location -->
+        <fieldset *ngIf="step === 2" class="fade-in">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Religion</label>
+              <select class="form-control" formControlName="religion" (change)="form.patchValue({ caste: '', gotra: '' })">
+                <option *ngFor="let r of religions" [value]="r">{{ r }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Caste / Community</label>
+              <select class="form-control" formControlName="caste" (change)="form.patchValue({ gotra: '' })">
+                <option value="">Select Caste</option>
+                <option *ngFor="let c of castesForReligion" [value]="c">{{ c }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Gotra</label>
+              <select class="form-control" formControlName="gotra">
+                <option value="">Select Gotra</option>
+                <option *ngFor="let g of gotrasForCaste" [value]="g">{{ g }}</option>
+              </select>
+              <div class="hint-text" *ngIf="form.value.caste">Traditionally, marriages within the same gotra are avoided in the Marwadi Samaj.</div>
+            </div>
+            <div class="form-group" *ngIf="form.value.gotra === 'Other'">
+              <label class="form-label">Enter Your Gotra</label>
+              <input class="form-control" formControlName="gotraOther" placeholder="Type your gotra" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mother Tongue</label>
+            <select class="form-control" formControlName="motherTongue">
+              <option *ngFor="let m of motherTongues" [value]="m">{{ m }}</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Country</label>
+              <select class="form-control" formControlName="country">
+                <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">State</label>
+              <select class="form-control" formControlName="state">
+                <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <select class="form-control" formControlName="city">
+                <option value="">Select City</option>
+                <option *ngFor="let c of citiesForState" [value]="c">{{ c }}</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 3: Education & Career -->
+        <fieldset *ngIf="step === 3" class="fade-in">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Height (cm)</label>
+              <input class="form-control" type="number" formControlName="heightCm" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Blood Group</label>
+              <select class="form-control" formControlName="bloodGroup">
+                <option value="">Select Blood Group</option>
+                <option *ngFor="let b of bloodGroups" [value]="b">{{ b }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Diet</label>
+              <select class="form-control" formControlName="diet">
+                <option *ngFor="let d of diets" [value]="d">{{ d }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Highest Education</label>
+            <select class="form-control" formControlName="education">
+              <option value="">Select Education</option>
+              <option *ngFor="let e of education" [value]="e">{{ e }}</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Occupation</label>
+              <select class="form-control" formControlName="occupation">
+                <option value="">Select Occupation</option>
+                <option *ngFor="let o of occupations" [value]="o">{{ o }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Employed In</label>
+              <select class="form-control" formControlName="employedIn">
+                <option *ngFor="let e of employedInOptions" [value]="e">{{ e }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Annual Income (Lakhs ₹)</label>
+            <input class="form-control" type="number" formControlName="annualIncome" />
+          </div>
+        </fieldset>
+
+        <!-- Step 4: About -->
+        <fieldset *ngIf="step === 4" class="fade-in">
+          <div class="form-group">
+            <label class="form-label">About Yourself</label>
+            <textarea
+              class="form-control"
+              rows="6"
+              formControlName="aboutMe"
+              placeholder="Tell us about your personality, values, family and what you're looking for in a partner (min 20 characters)..."
+            ></textarea>
+            <div class="error-text" *ngIf="form.controls.aboutMe.touched && form.controls.aboutMe.invalid">
+              Please write at least 20 characters about yourself.
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 5: Account -->
+        <fieldset *ngIf="step === 5" class="fade-in">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-control" type="email" formControlName="email" placeholder="you@example.com" />
+            <div class="error-text" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+              Please enter a valid email address.
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input class="form-control" type="password" formControlName="password" placeholder="Min 6 characters" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <input class="form-control" type="password" formControlName="confirmPassword" placeholder="Re-enter password" />
+            </div>
+          </div>
+          <div class="error-text" *ngIf="form.errors?.['mismatch'] && form.controls.confirmPassword.touched">
+            Passwords do not match.
+          </div>
+        </fieldset>
+
+        <div class="error-text banner" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" *ngIf="step > 1" (click)="prev()">← Back</button>
+          <button type="button" class="btn btn-primary" *ngIf="step < totalSteps" (click)="next()">Continue →</button>
+          <button type="submit" class="btn btn-primary" *ngIf="step === totalSteps" [disabled]="loading">
+            <span class="spinner" *ngIf="loading"></span>
+            {{ loading ? 'Creating Profile...' : 'Create My Profile' }}
+          </button>
+        </div>
+      </form>
+
+      <p class="switch">Already a member? <a routerLink="/login">Login</a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,287 @@
+<section class="edit-page container" *ngIf="profile">
+  <div class="page-head">
+    <h1 class="font-serif">Edit My Profile</h1>
+    <div class="save-row">
+      <span class="saved-msg" *ngIf="saved">✓ Profile saved successfully</span>
+      <span class="error-text" *ngIf="saveError">{{ saveError }}</span>
+      <button class="btn btn-primary" (click)="save()" [disabled]="saving">
+        <span class="spinner" *ngIf="saving"></span>
+        {{ saving ? 'Saving...' : '💾 Save Changes' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="tabs-vertical card">
+      <button [class.active]="activeTab === 'personal'" (click)="activeTab = 'personal'">👤 Personal Details</button>
+      <button [class.active]="activeTab === 'family'" (click)="activeTab = 'family'">👪 Family Details</button>
+      <button [class.active]="activeTab === 'career'" (click)="activeTab = 'career'">🎓 Education &amp; Career</button>
+      <button [class.active]="activeTab === 'photos'" (click)="activeTab = 'photos'">📷 Photos</button>
+      <button [class.active]="activeTab === 'preference'" (click)="activeTab = 'preference'">💞 Partner Preference</button>
+    </nav>
+
+    <div class="tab-content card fade-in">
+      <!-- Personal -->
+      <div *ngIf="activeTab === 'personal'">
+        <h2>Personal Details</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-control" [(ngModel)]="profile.firstName" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" [(ngModel)]="profile.lastName" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date of Birth</label>
+            <input class="form-control" type="date" [(ngModel)]="profile.dob" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marital Status</label>
+            <select class="form-control" [(ngModel)]="profile.maritalStatus">
+              <option *ngFor="let m of maritalStatuses" [value]="m">{{ m }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Height (cm)</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.heightCm" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weight (kg)</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.weightKg" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Religion</label>
+            <select class="form-control" [(ngModel)]="profile.religion" (change)="onCasteChange()">
+              <option *ngFor="let r of religions" [value]="r">{{ r }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Caste / Community</label>
+            <select class="form-control" [(ngModel)]="profile.caste" (change)="onCasteChange()">
+              <option *ngFor="let c of castesForReligion" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mother Tongue</label>
+            <select class="form-control" [(ngModel)]="profile.motherTongue">
+              <option *ngFor="let m of motherTongues" [value]="m">{{ m }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Gotra</label>
+            <select class="form-control" [(ngModel)]="gotraSelect">
+              <option value="">Select Gotra</option>
+              <option *ngFor="let g of gotrasForCaste" [value]="g">{{ g }}</option>
+            </select>
+          </div>
+          <div class="form-group" *ngIf="gotraSelect === 'Other'">
+            <label class="form-label">Enter Your Gotra</label>
+            <input class="form-control" [(ngModel)]="gotraOther" placeholder="Type your gotra" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select class="form-control" [(ngModel)]="profile.bloodGroup">
+              <option value="">Select Blood Group</option>
+              <option *ngFor="let b of bloodGroups" [value]="b">{{ b }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <select class="form-control" [(ngModel)]="profile.country">
+              <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State</label>
+            <select class="form-control" [(ngModel)]="profile.state">
+              <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <select class="form-control" [(ngModel)]="profile.city">
+              <option *ngFor="let c of citiesForState" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Manglik</label>
+          <select class="form-control" [(ngModel)]="profile.manglik">
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="Don't Know">Don't Know</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">About Me</label>
+          <textarea class="form-control" rows="5" [(ngModel)]="profile.aboutMe"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hobbies &amp; Interests</label>
+          <div class="chip-row">
+            <button
+              type="button"
+              class="chip"
+              *ngFor="let h of hobbiesList"
+              [class.selected]="hasHobby(h)"
+              (click)="toggleHobby(h)"
+            >
+              {{ h }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Family -->
+      <div *ngIf="activeTab === 'family'">
+        <h2>Family Details</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Family Type</label>
+            <select class="form-control" [(ngModel)]="profile.familyType">
+              <option value="Nuclear">Nuclear</option>
+              <option value="Joint">Joint</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Family Status</label>
+            <select class="form-control" [(ngModel)]="profile.familyStatus">
+              <option *ngFor="let f of familyStatuses" [value]="f">{{ f }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Father's Occupation</label>
+            <input class="form-control" [(ngModel)]="profile.fatherOccupation" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mother's Occupation</label>
+            <input class="form-control" [(ngModel)]="profile.motherOccupation" />
+          </div>
+        </div>
+        <div class="form-group narrow">
+          <label class="form-label">Number of Siblings</label>
+          <input class="form-control" type="number" min="0" [(ngModel)]="profile.siblings" />
+        </div>
+      </div>
+
+      <!-- Career -->
+      <div *ngIf="activeTab === 'career'">
+        <h2>Education &amp; Career</h2>
+        <div class="form-group">
+          <label class="form-label">Highest Education</label>
+          <select class="form-control" [(ngModel)]="profile.education">
+            <option *ngFor="let e of education" [value]="e">{{ e }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Education Detail</label>
+          <input class="form-control" [(ngModel)]="profile.educationDetail" placeholder="e.g. MBA from IIM Ahmedabad" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Occupation</label>
+            <select class="form-control" [(ngModel)]="profile.occupation">
+              <option *ngFor="let o of occupations" [value]="o">{{ o }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Employed In</label>
+            <select class="form-control" [(ngModel)]="profile.employedIn">
+              <option *ngFor="let e of employedInOptions" [value]="e">{{ e }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Annual Income (Lakhs ₹)</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.annualIncome" />
+          </div>
+        </div>
+        <div class="form-group narrow">
+          <label class="form-label">Diet</label>
+          <select class="form-control" [(ngModel)]="profile.diet">
+            <option *ngFor="let d of diets" [value]="d">{{ d }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Photos -->
+      <div *ngIf="activeTab === 'photos'">
+        <h2>Manage Photos</h2>
+        <p class="hint">Upload clear, recent photos to get more responses. First photo is your primary display picture.</p>
+        <div class="photo-grid">
+          <div class="photo-tile" *ngFor="let ph of profile.photos; let i = index">
+            <img [src]="ph" />
+            <button class="remove-btn" (click)="removePhoto(i)">✕</button>
+            <span class="primary-tag" *ngIf="i === 0">Primary</span>
+          </div>
+          <label class="upload-tile" [class.disabled]="photoUploading">
+            <input type="file" accept="image/*" (change)="onPhotoSelected($event)" [disabled]="photoUploading" hidden />
+            <span class="spinner" *ngIf="photoUploading"></span>
+            <span *ngIf="!photoUploading">+ Add Photo</span>
+          </label>
+        </div>
+        <div class="error-text" *ngIf="photoError">{{ photoError }}</div>
+      </div>
+
+      <!-- Preference -->
+      <div *ngIf="activeTab === 'preference'">
+        <h2>Partner Preference</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Age From</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.partnerPreference.ageMin" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age To</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.partnerPreference.ageMax" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Height From (cm)</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.partnerPreference.heightMin" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Height To (cm)</label>
+            <input class="form-control" type="number" [(ngModel)]="profile.partnerPreference.heightMax" />
+          </div>
+        </div>
+        <div class="form-group narrow">
+          <label class="form-label">Minimum Annual Income (Lakhs ₹)</label>
+          <input class="form-control" type="number" [(ngModel)]="profile.partnerPreference.incomeMin" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" [(ngModel)]="profile.partnerPreference.excludeSameGotra" />
+          Exclude same-gotra matches (recommended, as per Marwadi Samaj tradition)
+        </label>
+        <div class="form-group" style="margin-top: 18px;">
+          <label class="form-label">Preferred Marital Status</label>
+          <div class="chip-row">
+            <button
+              type="button"
+              class="chip"
+              *ngFor="let m of maritalStatuses"
+              [class.selected]="hasPrefMaritalStatus(m)"
+              (click)="togglePrefMaritalStatus(m)"
+            >
+              {{ m }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+.profile-card {
+  display: block;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.photo-wrap {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  background: var(--accent-light);
+}
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.profile-card:hover .photo-wrap img {
+  transform: scale(1.05);
+}
+
+.premium {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.verified {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  top: 38px;
+}
+
+.shortlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.shortlist-btn:hover {
+  transform: scale(1.1);
+}
+.shortlist-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.info {
+  padding: 14px 16px 16px;
+}
+
+.info h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.meta {
+  margin: 2px 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.location {
+  margin-bottom: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.actions .btn {
+  flex: 1;
+  padding: 8px 10px;
+}
+.view-btn {
+  text-align: center;
+}

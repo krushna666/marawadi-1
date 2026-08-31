@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Marwadi Samaj">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d27a"/>
+      <stop offset="0.5" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#a9790a"/>
+    </linearGradient>
+    <linearGradient id="maroon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b3084c"/>
+      <stop offset="1" stop-color="#7a0537"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pointed arch / mandala frame -->
+  <path d="M120 8
+           C132 30 150 46 170 54
+           C196 64 214 86 214 116
+           C214 148 196 172 168 182
+           C176 196 178 210 172 224
+           C160 250 138 262 120 268
+           C102 262 80 250 68 224
+           C62 210 64 196 72 182
+           C44 172 26 148 26 116
+           C26 86 44 64 70 54
+           C90 46 108 30 120 8 Z"
+        fill="none" stroke="url(#gold)" stroke-width="4"/>
+
+  <!-- Temple silhouette (center bottom) -->
+  <g fill="url(#gold)">
+    <rect x="108" y="196" width="24" height="26" rx="1"/>
+    <path d="M104 196 L120 178 L136 196 Z"/>
+    <circle cx="120" cy="172" r="3.4"/>
+    <rect x="117.3" y="160" width="5.4" height="12"/>
+    <rect x="100" y="222" width="40" height="6" rx="1"/>
+  </g>
+
+  <!-- Heart formed by the two figures' shoulders -->
+  <path d="M120 190
+           C104 168 74 168 66 142
+           C60 122 74 104 94 104
+           C106 104 116 110 120 120
+           C124 110 134 104 146 104
+           C166 104 180 122 174 142
+           C166 168 136 168 120 190 Z"
+        fill="none" stroke="url(#maroon)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Groom (left) -->
+  <g>
+    <path d="M46 150 C46 118 62 96 92 96 C104 96 112 104 112 118
+             L112 150 C112 158 106 164 96 164 L58 164 C50 164 46 158 46 150 Z"
+          fill="url(#maroon)"/>
+    <circle cx="90" cy="80" r="24" fill="url(#gold)"/>
+    <path d="M66 74 C66 56 78 44 92 44 C108 44 120 58 120 74
+             C120 82 116 88 108 90 C104 78 98 70 88 66
+             C82 76 74 82 64 84 C64 80 65 77 66 74 Z" fill="url(#maroon)"/>
+    <path d="M92 40 C96 34 104 30 112 30" stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="113" cy="29" r="4" fill="url(#gold)"/>
+  </g>
+
+  <!-- Bride (right) -->
+  <g>
+    <path d="M194 150 C194 118 178 96 148 96 C136 96 128 104 128 118
+             L128 150 C128 158 134 164 144 164 L182 164 C190 164 194 158 194 150 Z"
+          fill="url(#maroon)"/>
+    <circle cx="150" cy="80" r="24" fill="url(#gold)"/>
+    <path d="M126 78 C126 54 138 42 152 42 C170 42 182 58 180 82
+             C180 100 174 118 182 140 C186 152 182 164 172 168
+             C176 148 172 130 164 116 C160 96 158 76 148 68
+             C140 74 134 78 126 80 C126 79 126 78 126 78 Z"
+          fill="url(#maroon)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="120" y="252" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="34" fill="url(#maroon)">Marwadi</text>
+  <g fill="url(#gold)" font-family="Georgia, serif" font-weight="600" font-size="15" letter-spacing="6">
+    <text x="120" y="270" text-anchor="middle">SAMAJ</text>
+  </g>
+  <path d="M40 264 l4 4 -4 4 -4 -4 Z" fill="url(#gold)"/>
+  <path d="M200 264 l4 4 -4 4 -4 -4 Z" fill="url(#gold)"/>
+</svg>

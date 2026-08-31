@@ -1,0 +1,25 @@
+.page {
+  padding: 34px 0 60px;
+}
+
+.page-head {
+  margin-bottom: 26px;
+}
+.page-head h1 {
+  color: var(--primary-dark);
+  margin: 0 0 6px;
+}
+.page-head p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.empty-state {
+  padding: 50px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state p {
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}

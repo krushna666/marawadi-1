@@ -1,0 +1,30 @@
+<a class="profile-card fade-in" [routerLink]="['/profile', profile.id]">
+  <div class="photo-wrap">
+    <img [src]="profile.photos[0]" [alt]="profile.firstName" loading="lazy" />
+    <span class="badge badge-gold premium" *ngIf="profile.isPremium">★ Premium</span>
+    <span class="badge badge-green verified" *ngIf="profile.isVerified">✓ Verified</span>
+    <button
+      class="shortlist-btn"
+      [class.active]="shortlisted"
+      *ngIf="showActions"
+      (click)="onShortlist($event)"
+      title="Shortlist"
+    >
+      {{ shortlisted ? '♥' : '♡' }}
+    </button>
+  </div>
+  <div class="info">
+    <h3>{{ profile.firstName }} {{ profile.lastName.charAt(0) }}.</h3>
+    <p class="meta">{{ age }} yrs, {{ heightLabel }}</p>
+    <p class="meta">{{ profile.religion }}, {{ profile.caste }}</p>
+    <p class="meta">{{ profile.occupation }}</p>
+    <p class="meta location">📍 {{ profile.city }}, {{ profile.state }}</p>
+
+    <div class="actions" *ngIf="showActions">
+      <button class="btn btn-outline btn-sm" (click)="onInterest($event)" [disabled]="interestSent">
+        {{ interestSent ? 'Interest Sent' : 'Send Interest' }}
+      </button>
+      <span class="btn btn-ghost btn-sm view-btn">View Profile</span>
+    </div>
+  </div>
+</a>

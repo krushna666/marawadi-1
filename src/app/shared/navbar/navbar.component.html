@@ -1,0 +1,37 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <img src="assets/logo-mark.svg" alt="" class="brand-logo" />
+      <span class="brand-text"><span class="brand-mark">Marwadi</span> <span class="brand-mark2">Samaj</span></span>
+    </a>
+
+    <button class="menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/search" routerLinkActive="active" (click)="closeMenu()">Search Profiles</a>
+
+      <ng-container *ngIf="auth.isLoggedIn(); else guestLinks">
+        <a routerLink="/matches" routerLinkActive="active" (click)="closeMenu()">Matches</a>
+        <a routerLink="/interests" routerLinkActive="active" (click)="closeMenu()">Interests</a>
+        <a routerLink="/shortlist" routerLinkActive="active" (click)="closeMenu()">Shortlist</a>
+
+        <div class="user-menu">
+          <a routerLink="/dashboard" class="user-chip" (click)="closeMenu()">
+            <img *ngIf="myProfile?.photos?.length" [src]="myProfile!.photos[0]" alt="avatar" class="avatar" />
+            <span class="avatar-fallback" *ngIf="!myProfile?.photos?.length">{{ myProfile?.firstName?.charAt(0) || 'U' }}</span>
+            <span class="user-name">{{ myProfile?.firstName || 'Dashboard' }}</span>
+          </a>
+          <button class="btn btn-outline btn-sm" (click)="logout()">Logout</button>
+        </div>
+      </ng-container>
+
+      <ng-template #guestLinks>
+        <a routerLink="/login" routerLinkActive="active" class="btn btn-ghost btn-sm" (click)="closeMenu()">Login</a>
+        <a routerLink="/register" routerLinkActive="active" class="btn btn-primary btn-sm" (click)="closeMenu()">Register Free</a>
+      </ng-template>
+    </nav>
+  </div>
+</header>
